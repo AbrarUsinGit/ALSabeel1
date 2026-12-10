@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-emerald;
+  }
+  ::selection {
+    @apply bg-gold/40;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-emerald text-ivory hover:bg-emerald-light;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-emerald-dark hover:bg-gold-light;
+  }
+  .btn-outline {
+    @apply btn border border-emerald/30 text-emerald hover:border-emerald hover:bg-emerald hover:text-ivory;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5b];
+  }
+  .btn-danger {
+    @apply btn bg-red-700 text-white hover:bg-red-800;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-gold-dark;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-emerald/20 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 disabled:bg-ivory-dark disabled:text-charcoal/60;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-emerald;
+  }
+  .hint {
+    @apply mt-1 text-xs text-charcoal-soft;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-700;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card;
+  }
+
+  /* Subtle eight-pointed-star lattice used as a background accent */
+  .pattern-islamic {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-opacity='0.28' stroke-width='1'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+  .pattern-islamic-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23123C32' stroke-opacity='0.08' stroke-width='1'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+
+  .divider-ornament {
+    @apply mx-auto flex items-center justify-center gap-3 text-gold;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply h-px w-12 bg-gold/60;
+  }
+}
+
+.skeleton {
+  @apply animate-pulse bg-emerald/10;
+}
